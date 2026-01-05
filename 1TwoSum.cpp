@@ -2,35 +2,43 @@
 #include <iostream>
 using namespace std;
 
-class Solution {
+class S {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
         int sz = nums.size();
         vector<int> result;
         for(int i = 0; i < sz; i++){
             for(int j = i + 1; j < sz; j++){
-
-                if(nums[i] + nums[j] == target){
-                    result.push_back(i);
-                    result.push_back(j);
-                    std::cout << nums[i] << " " << nums[j] << std::endl;
-                    return result;
+				for(int k = i + 2; k < sz; k++){
+					if(nums[i] + nums[j] + nums[k] == target){
+						result.push_back(i);
+						result.push_back(j);
+						result.push_back(k);
+						cout << nums[i] << " " << nums[j] << " " << nums[k] << endl;
+						return result;
 					}
-
+				} 
             }
 		}
 		return result;
+		
 	}
 };
             
 int main(){
 
-vector<int> numeros = {11, 5, 9, 6, 8, 7, 7, 8, 6, 9};
-int target = 15;
+vector<int> n;
+int m;
+int tgt;
 
-Solution s;
+cout << "n" << endl;
+getline(cin, m);
+n.push_back(m);
+cout << "tgt" << endl;
+getline(cin, tgt);
 
-s.twoSum(numeros, target);
+S s;
+s.twoSum(n, tgt);
 
 return 0;	
 };
