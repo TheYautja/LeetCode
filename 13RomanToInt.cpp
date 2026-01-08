@@ -7,16 +7,20 @@ using namespace std;
 class Solution {
 public:
 
-    int romanToInt(string s) {
-		
-		for(int i = 0; i < s.size(); i++){
-			CrPs = HashMap[s[i]];
-			NxPs = HashMap[s[i + 1]];
-			if(CrPs >= NxPs) r += CrPs;
-			if(CrPs < NxPs) r -= CrPs;
-		
-		}
-		return r;
+   int romanToInt(string s) {
+        int r = 0;
+
+        for (int i = 0; i < s.size(); i++) {
+            int current = HashMap[s[i]];
+            int next = (i + 1 < s.size()) ? HashMap[s[i + 1]] : 0;
+
+            if (current < next)
+                r -= current;
+            else
+                r += current;
+        }
+
+        return r;
     }
 
     
@@ -24,8 +28,6 @@ private:
 
 		int CrPs;
 		int NxPs;
-		int nv;
-		int r = 0;
 
         unordered_map<char, int> HashMap = {
 		{'I' , 1},
