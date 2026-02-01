@@ -4,30 +4,35 @@
 
 using namespace std;
 
-class Solution {
+class S {
 public:
-
     bool isValid(string s) {
-        
-		stack<char> st;
-		
-		for(int i = 0; i < s.size(); i++) {
-			if(s[i] == '(' or s[i] == '{' or s[i] == '[') {
-				st.push(s[i]);
-				cout << st.top() << endl;
-			} else if(s[i] == ')' or s[i] == '}' or s[i] == ']'){
-				if(s[i] == st.top()) st.pop(); //currently checking if the element at s[i] is the same 
-				else return false;             //as the one on the top, not the corresponding one
-			}
-		}
+        if (s.size() % 2 != 0) return false;
 
-		return st.empty();
+        stack<char> st;
+
+        for (int i = 0; i < s.size(); i++) {
+            if (s[i] == '(' || s[i] == '{' || s[i] == '[') {
+                st.push(s[i]);
+            } else {
+                if (st.empty()) return false;
+
+                if (s[i] == ')' && st.top() != '(') return false;
+                if (s[i] == ']' && st.top() != '[') return false;
+                if (s[i] == '}' && st.top() != '{') return false;
+
+                st.pop();
+            }
+        }
+
+        return st.empty();
     }
 };
 
+
 int main(){
 
-	Solution s;
+	S s;
 
 	string test = "{{}}";
 	cout << s.isValid(test) << endl;
