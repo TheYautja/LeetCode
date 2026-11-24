@@ -24,7 +24,6 @@ int main()
 {
     TreeNode* root = new TreeNode(9, new TreeNode(3), new TreeNode(6));
 
-
     Solution s;
     std::cout << "2236 - Root Equals Sum of Children (easy)" << std::endl;
     std::cout << s.checkTree(root) << std::endl;
