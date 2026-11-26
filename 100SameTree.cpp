@@ -13,7 +13,11 @@ struct TreeNode {
 class Solution {
 public:
     bool isSameTree(TreeNode* p, TreeNode* q) {
-        if(p->val != q->val)return false;
+        
+        if(p == NULL && q == NULL) return true;
+        if(p == NULL ^ q == NULL)return false;        
+        if(p->val != q->val) return false;
+        return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
     }
 };
 
@@ -21,35 +25,8 @@ public:
 int main()
 {
 
-    TreeNode* a = new TreeNode(
-        1,
-        new TreeNode(
-            2,
-            new TreeNode(4),
-            new TreeNode(5)
-        ),
-        new TreeNode(
-            3,
-            new TreeNode(6),
-            new TreeNode(7)
-        )
-    );
-
-    TreeNode* b = new TreeNode(
-        1,
-        new TreeNode(
-            2,
-            new TreeNode(4),
-            new TreeNode(5)
-        ),
-        new TreeNode(
-            3,
-            new TreeNode(6),
-            new TreeNode(7)
-        )
-    );
-
-
+    TreeNode* a = new TreeNode(0);
+    TreeNode* b = new TreeNode(0);
 
     Solution s;
     std::cout << "100 - Same Tree (Easy)" << std::endl;
