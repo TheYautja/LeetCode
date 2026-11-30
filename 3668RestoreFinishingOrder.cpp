@@ -1,14 +1,15 @@
 #include <iostream>
-#include <algorithm>
+#include <unordered_set>
 #include <vector>
 
 class Solution {
 public:
     std::vector<int> recoverOrder(std::vector<int>& order, std::vector<int>& friends) {
         std::vector<int> res = {};
-        for(int i = 0; i < order.size(); i++){
-            if(std::find(friends.begin(), friends.end(), order[i]) != friends.end()){
-                res.push_back(order[i]);
+        std::unordered_set<int> friendSet(friends.begin(), friends.end());
+        for(int i : order){
+            if(friendSet.count(i)){
+                res.push_back(i);
             }
         }
         return res;
